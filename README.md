@@ -1,65 +1,40 @@
 # Data Intelligence Platform
 
-Plataforma que pretende combinar análise de dados, IA e machine learning para insights estratégicos.
+Painel local de **qualidade de dados**, com seis registros fictícios e filtro por região. O navegador recalcula cobertura e média para o recorte selecionado. Zero explícito é válido; dado ausente não vira zero. O painel não envia dados, não pede credenciais e não faz chamadas à API.
 
-> **Estado atual (auditoria de 2026-11-22):** o repositório contém apenas uma página
-> React estática que apresenta a proposta e os recursos planejados. ETL, visualizações,
-> automação de ML, escalabilidade e colaboração **ainda não estão implementados**.
-> Não há backend, banco de dados nem chamadas a APIs externas.
+![Diagrama ilustrativo animado: escolher região, observar a cobertura e conferir os registros.](docs/demo.svg)
 
-## Stack
+A animação é ilustrativa e respeita a preferência de movimento reduzido. A interação real está no painel local.
 
-React 18 + TypeScript + Vite 6 + Tailwind CSS 3. Testes com Vitest + Testing Library.
+## Testar em menos de um minuto
 
-## Requisitos
-
-Node.js 20 ou superior (o CI usa Node 22) e npm.
-
-## Instalação e execução
+Requer Node.js 20+ e npm. A instalação baixa as dependências; depois, o aplicativo roda localmente.
 
 ```bash
 npm ci
-npm run dev      # servidor de desenvolvimento em http://localhost:5173
-npm run build    # gera dist/
-npm run preview  # serve o build
+npm run dev
 ```
+
+Abra [localhost:5173](http://localhost:5173) e mude **Região**:
+
+- **Todas:** quatro valores válidos em seis registros (66,7% de cobertura), média de R$ 115,00.
+- **Sul:** o zero entra na média, a observação ausente não. Média de R$ 60,00.
+- **Nordeste:** não há valor válido. A cobertura é 0% e a média fica indisponível.
+
+A cobertura é o número de valores válidos dividido pelo total do recorte. A média usa somente os valores válidos. Valores não finitos são inválidos, não ausentes. Não há upload ou fonte em tempo real. A demonstração não é um sistema de ETL em produção e não implementa backend, banco de dados, ML ou colaboração.
 
 ## Qualidade
 
 ```bash
-npm run lint       # ESLint
-npm run typecheck  # tsc -b
-npm test           # Vitest
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npm run preview
 ```
 
-O workflow `.github/workflows/ci.yml` roda lint, typecheck, testes, build e `npm audit` a cada push/PR.
+- React, TypeScript, Vite e Tailwind.
+- Testes da agregação e da UI com Vitest e Testing Library.
+- CI em `.github/workflows/ci.yml`.
 
-## Variáveis de ambiente
-
-Nenhuma. O projeto não lê variáveis de ambiente.
-
-## Recursos planejados
-
-- ETL automatizado
-- Visualizações interativas
-- Automação de modelos ML
-- Escalabilidade
-- Colaboração em equipe
-
-## Contribuindo
-
-1. Faça um fork do projeto
-2. Crie uma branch de feature
-3. Faça commit das mudanças
-4. Envie a branch e abra um Pull Request
-
-## Licença
-
-O README original indica MIT, mas o repositório não contém um arquivo `LICENSE`.
-
-## Contato
-
-linkedin.com/in/wellington-de-lima-catarina
-
----
-Desenvolvido com ❤️ por Wellington de Lima Catarina
+Não há arquivo `LICENSE` no repositório. A menção histórica a MIT não é acompanhada do texto da licença.

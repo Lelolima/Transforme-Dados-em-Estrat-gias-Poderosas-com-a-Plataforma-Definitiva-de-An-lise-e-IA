@@ -1,24 +1,28 @@
 // @vitest-environment jsdom
-import { render, screen, cleanup } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, expect, it } from 'vitest';
 import App from './App';
-import { recursosPlanejados } from './content';
 
 afterEach(cleanup);
 
-describe('App', () => {
-  it('renderiza o título', () => {
-    render(<App />);
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Data Intelligence Platform');
-  });
+it('identifica a demonstração como sintética e mostra média e cobertura iniciais', () => {
+  render(<App />);
+  expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Data Intelligence Platform');
+  expect(screen.getByText(/Demonstração local · Dados fictícios/i)).toBeTruthy();
+  expect(screen.getByText(/R\$\s115,00/)).toBeTruthy();
+  expect(screen.getByText('66,7%')).toBeTruthy();
+});
 
-  it('lista todos os recursos planejados', () => {
-    render(<App />);
-    expect(screen.getAllByRole('listitem')).toHaveLength(recursosPlanejados.length);
-  });
-
-  it('avisa que os recursos ainda não estão implementados', () => {
-    render(<App />);
-    expect(screen.getByRole('status').textContent).toMatch(/ainda não foram/);
-  });
+it('filtra a região, preserva zero e não calcula média quando todos os valores faltam', () => {
+  render(<App />);
+  const select = screen.getByRole('combobox', { name: 'Região' });
+  fireEvent.change(select, { target: { value: 'Sul' } });
+  expect(screen.getByText(/R\$\s60,00/)).toBeTruthy();
+  expect(screen.getByText(/R\$\s0,00/)).toBeTruthy();
+  expect(screen.queryByText('AM-04')).toBeNull();
+  fireEvent.change(select, { target: { value: 'Nordeste' } });
+  expect(screen.getByText('Sem média')).toBeTruthy();
+  expect(screen.getByText('0%')).toBeTruthy();
+  expect(screen.getByRole('status').textContent).toContain('Nenhuma leitura válida');
+  expect(screen.getByText('AM-06')).toBeTruthy();
 });

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 368" role="img" aria-labelledby="title desc">
+  <title id="title">Data Intelligence Platform: fluxo do painel fictício</title>
+  <desc id="desc">Escolher Sul, conferir 2 de 3 valores válidos, e verificar que zero entra na média de R$ 60,00. Demonstração ilustrativa.</desc>
+  <style>
+    .marker { animation: slide 9s steps(1, end) infinite; }
+    @keyframes slide { 0% { transform: translateX(0); } 33% { transform: translateX(284px); } 66% { transform: translateX(568px); } }
+    @media (prefers-reduced-motion: reduce) { .marker { animation: none; } }
+  </style>
+  <rect width="960" height="368" rx="24" fill="#081526"/>
+  <rect x="27" y="25" width="906" height="318" rx="17" fill="#102337" stroke="#34516d"/>
+  <text x="58" y="73" fill="#91f2d6" font-size="16" font-family="sans-serif">DEMONSTRAÇÃO · DADOS FICTÍCIOS</text>
+  <text x="58" y="121" fill="#f4f8ff" font-size="32" font-weight="700" font-family="sans-serif">Zero não é ausência</text>
+  <g fill="#18334c">
+    <rect x="58" y="158" width="274" height="111" rx="12"/>
+    <rect x="342" y="158" width="274" height="111" rx="12"/>
+    <rect x="626" y="158" width="274" height="111" rx="12"/>
+  </g>
+  <rect class="marker" x="58" y="158" width="274" height="111" rx="12" fill="none" stroke="#91f2d6" stroke-width="3"/>
+  <g fill="#f4f8ff" font-family="sans-serif" font-size="22" font-weight="700">
+    <text x="75" y="206">01 · Escolha Sul</text>
+    <text x="358" y="206">02 · Cobertura 66,7%</text>
+    <text x="642" y="206">03 · Média R$ 60,00</text>
+  </g>
+  <g fill="#bccee0" font-family="sans-serif" font-size="16">
+    <text x="75" y="239">Três registros no recorte</text>
+    <text x="358" y="239">Dois válidos e um ausente</text>
+    <text x="642" y="239">Zero e R$ 120,00; sem imputar</text>
+    <text x="58" y="314">A interação acontece no painel local, sem upload dos dados.</text>
+  </g>
+</svg>
